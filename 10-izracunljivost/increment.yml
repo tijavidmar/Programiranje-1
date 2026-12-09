@@ -1,18 +1,22 @@
 # https://turingmachine.io
 #
 # Adds 1 to a binary number.
-input: '1011'
+input: '1011'                   # abecedo implicitno razberemo iz inputa
 blank: ' '
 start state: right
-table:
+table:                           # naša delta
   # scan to the rightmost digit
   right:
-    [1,0]: R
-    ' '  : {L: carry}
+    [1,0]: R                     # simbol, ki je na traku : premik (lahko tudi sprememba stanja in sprememba simbola)
+    ' '  : {L: carry}            
   # then carry the 1
   carry:
     1      : {write: 0, L}
-    [0,' ']: {write: 1, L: done}
+    [0,' ']: {write: 1, L: left}
+  # ustavi se na najbolj levem polju
+  left:
+    [1,0]: L
+    ' '  : {R: done}
   done:
 
 
@@ -22,10 +26,114 @@ table:
 #   (regardless of the number's length).
 #   Hint: add a state between carry and done.
 
+  # rešitev zgoraj
+
 # • Make a machine that adds 2 instead of 1.
 #   Hint: 2 is '10' in binary, so the last digit is unaffected.
 #   Alternative hint: chain together two copies of the machine from
 #   the first exercise (renaming the states of the second copy).
 
+# Adds 2 (10) to a binary number
+input: '1011'
+blank: ' '
+start state: right
+table:
+  # scan to the rightmost digit
+  right:
+    [1,0]: R
+    ' ' : {L: skip}
+ # gremo na predzadno številko, ker prištevamo 10 in ne 1
+  skip:
+    [0, 1]: {L: carry}        
+  # then carry the 1
+  carry:
+    1 : {write: 0, L}
+    [0,' ']: {write: 1, L: left}
+  # ustavi se na najbolj levem polju
+  left:
+    [1,0]: L
+    ' '  : {R: done}
+  done:
+
+# 2. možnost:
+input: '1011'
+blank: ' '
+start state: right
+table:
+  # scan to the rightmost digit
+  right:
+    [1,0]: R
+    ' ' : {L: carry}
+        
+  # then carry the 1
+  carry:
+    1 : {write: 0, L}
+    [0,' ']: {write: 1, L: left}
+  # ustavi se na najbolj levem polju
+  left:
+    [1,0]: L
+    ' '  : {R: right2}
+  right2:
+    [1,0]: R
+    ' '  : {L: carry2}
+  carry2:
+    1 : {write: 0, L}
+    [0,' ']: {write: 1, L: left2}
+  left2:
+    [1,0]: L
+    ' '  : {R: done}
+  done: 
+
+
 # • Make a machine to subtract 1.
 #   To simplify things, assume the input is always greater than 0.
+
+input: '1011'                   
+blank: ' '
+start state: right
+table:                      
+  # scan to the rightmost digit
+  right:
+    [1,0]: R                   
+    ' '  : {L: carry}            
+  # then carry the 1
+  carry:
+    0      : {write: 1, L}
+    [1,' ']: {write: 0, L: left}
+  # ustavi se na najbolj levem polju
+  left:
+    [1,0]: L
+    ' '  : {R: clean}
+  clean:
+    0 : {write: ' ', R: check_zero}   # lahko bi sli na done, ampak je problem, če je input 1 ne dobimo 0 ampak prazen trak
+    1 : {L: almost_done}    # želimo ostati na mestu
+  check_zero:
+    1   : {L: almost_done}
+    ' ' : {write: 0, L: almost_done}
+  almost_done:
+    ' ' : {R: done}
+  done:
+
+
+# Deljivost s 3 - Vrne 1, če je deljivo, 0 če ni
+
+input: '1011'
+blank: ' '
+start state: q0
+table:
+# new_state = 2 * old_state + read number
+  q0:
+    0   : {write: ' ', R}
+    1   : {write: ' ', R: q1}
+    ' ' : {write: 1, L: finish}
+  q1:
+    0   : {write: ' ', R: q2}
+    1   : {write: ' ', R: q0}
+    ' ' : {write: 0, L: finish}
+  q2:
+    0   : {write: ' ', R: q1}
+    1   : {write: ' ', R: q2}
+    ' ' : {write: 0, L: finish}
+  finish:
+    ' ' : {R: done}
+  done:
