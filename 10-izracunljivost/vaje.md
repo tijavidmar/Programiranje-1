@@ -34,8 +34,17 @@ Na predavanjih je Turingov stroj peterica $(\Gamma, \Box, Q, q_0, \delta)$ s pre
 
 7. Recimo, da lahko glava v koraku tudi ostane na mestu, torej da je prehodna funkcija oblike $\delta : \Gamma \times Q \rightharpoonup \Gamma \times Q \times \{ \mathtt{L}, \mathtt{N}, \mathtt{R} \}$. Pokažite, da lahko vsak tak stroj simuliramo z običajnim Turingovim strojem.
 
+- samo definiramo dodatno stanje, v katerega se premaknemo levo in to stanje nas nazaj premakne desno
+
 8. Turingov stroj s $k$ trakovi ima na vsakem traku svojo glavo. V enem koraku prebere znake pod vsemi glavami, na vsak trak zapiše nov znak in vsako glavo premakne levo ali desno.
 
     - Zapišite definicijo $k$-tračnega Turingovega stroja. Kakšnega tipa je prehodna funkcija?
     - Z besedami opišite dvotračni stroj, ki reši 6. nalogo. Koliko korakov naredi na vhodu dolžine $n$ v primerjavi z enotračnim strojem?
     - Pokažite, da lahko vsak $k$-tračni stroj simuliramo z enotračnim. Koliko počasnejša je simulacija?
+
+- namesto $\Gamma \times Q$ imamo $\Gamma^k$ in potem tudi vrne $\Gamma^k$ in $\{ \mathtt{L}, \mathtt{N}, \mathtt{R} \}^k$
+- različni trakovi:  _ _ _ a b c _ _ ,  _ _ x y _ _ _ ,  _ _ u v z _ _ s
+- kdaj je lažje reševati na večtrakovnih, ker se npr. lahkop na vsakem traku premikamo v eno smer, na en trak pa še pišemo rešitev
+(za 6. nalogo imamo 2 trakova: na enem gremo od leve proti desne, na drugem obratno, če je niz prave oblike se moramo na obeh hkrati ravno premakniti iz 0 na 1 in obratno - negativne primere se nekoliko težje obravnava)
+- Da več trkov prikažemo na enam: v našo končno množico simbolov lahko damo nov simbol, ki označuje prehod oziroma stikanje več trakov (če zmanjka prostora, lahko to v prehodni funkciji premaknemo v desno, da dobimo prostor). Da lahko hkrati sprejmemo več simbolov: ker je stanj končno (na vsakem traku ena), jih lahko shranimo v nekem drugem stanju: ali pa uvedemo nove znake (npr, če smo na a v abc, to na traku napišeš z >a< bc - idejno se da, a težko izvedljivo)
+- Taka simulacija je precej počasnejša, a ni eksponentno (torej polinomsko)
