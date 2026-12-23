@@ -6,7 +6,8 @@
 -- https://lean-lang.org/doc/reference/latest/Terms/Functions/
 
 def phi1 {A B : Type} : (A × B) → (B × A) :=
-  sorry
+  fun x =>
+    (x.2, x.1)
 
 def psi1 {A B : Type} : (B × A) → (A × B) :=
   sorry
@@ -70,4 +71,13 @@ def stakni : Seznam A -> Seznam A -> Seznam A
 
 infixl :65 " +++ " => stakni
 
-theorem stakni_assoc (xs ys zs : Seznam A) : (xs +++ ys) +++ zs = xs +++ (ys +++ zs) := sorry
+theorem stakni_assoc (xs ys zs : Seznam A) : (xs +++ ys) +++ zs = xs +++ (ys +++ zs) := by
+ induction xs with
+  | Prazen => rfl
+  | Sestavljen x xs' ih => calc
+    ((.Sestavljen x xs') +++ ys) +++ zs
+    _ = (.Sestavljen x (xs' +++ ys)) +++ zs := rfl
+    _ = .Sestavljen x ((xs' +++ ys) +++ zs) := rfl
+    _ = .Sestavljen x (xs' +++ (ys +++ zs)) := by
+        rw [ih]
+    _ = (.Sestavljen x xs') +++ (ys +++ zs) := rfl
