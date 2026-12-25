@@ -44,7 +44,18 @@
  - : int list * int list = ([1; 2], [3; 4; 5])
 [*----------------------------------------------------------------------------*)
 
-let razpolovi _ = failwith "TODO"
+let razpolovi sez =
+  let n = List.length sez / 2 in
+  let rec pomozna sez n =
+    match sez with
+    | [] -> ([], [])
+    | x :: xs ->
+        if n = 0 then ([], sez)
+        else
+          let (levi, desni) = pomozna xs (n - 1) in
+          (x :: levi, desni)
+  in
+  pomozna sez n
 
 (*----------------------------------------------------------------------------*
  Funkciji `zlij` in `uredi_z_zlivanjem` smo napisali že na predavanjih. Tu
@@ -94,7 +105,20 @@ let rec uredi_z_zlivanjem = function
  - : int list * int = ([1; 2; 3; 4; 5; 6], 4)
 [*----------------------------------------------------------------------------*)
 
-let zlij_in_prestej _ _ = failwith "TODO"
+let zlij_in_prestej sez1 sez2 = 
+  let rec pomozna sez1 sez2 dolzina =
+    match (sez1, sez2) with
+    | [], xs -> (xs, 0)
+    | xs, [] -> (xs, 0)
+    | x :: xs, y :: ys ->
+        if x <= y then
+          let (zlit, st) = pomozna xs sez2 (dolzina - 1) in
+          (x :: zlit, st)
+        else
+          let (zlit, st) = pomozna sez1 ys dolzina in
+          (y :: zlit, st + dolzina)
+  in
+  pomozna sez1 sez2 (List.length sez1)
 
 (*----------------------------------------------------------------------------*
  Sestavite funkcijo `stevilo_inverzij : 'a list -> int`, ki v času
@@ -104,7 +128,19 @@ let zlij_in_prestej _ _ = failwith "TODO"
  - : int = 3
 [*----------------------------------------------------------------------------*)
 
-let stevilo_inverzij _ = failwith "TODO"
+let stevilo_inverzij sez =
+  let rec pomozna sez =
+    match sez with
+    | [] | [_] -> (sez, 0)
+    | _ ->
+        let levo, desno = razpolovi sez in
+        let (l, st1) = pomozna levo in
+        let (d, st2) = pomozna desno in
+        let (zlit, st3) = zlij_in_prestej l d in
+        (zlit, st1 + st2 + st3)
+  in
+  let (_, st) = pomozna sez in
+  st
 
 (*----------------------------------------------------------------------------*
  ### Podseznami z vsoto v danem intervalu

@@ -289,7 +289,19 @@ class Sudoku:
         povrne v začetno stanje).
         Namig: začnite s kopijo `resi_sestopanje` in jo spremenite."""
         self.korak()  # štetje korakov - pustite to vrstico
-        raise NotImplementedError()
+        kandidati = self.vsi_kandidati()
+        mesto = self.naslednje_mesto(kandidati)
+        
+        if mesto is None:
+            return True
+                
+        for stevilka in kandidati[mesto]:
+            self[mesto] = stevilka
+            if self.resi_razveji_in_omeji():
+                return True
+        self[mesto] = None
+                    
+        return False
 
     # --- 7. naloga: hitrejše iskanje vseh kandidatov --------------------------
     #

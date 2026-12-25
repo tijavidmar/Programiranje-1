@@ -109,23 +109,35 @@ def mergesort(a):
 # Določimo na katerem mestu bo pivot in potem elemente delimo na manjše levo od njega in večje desno.
 
 def pivot(a, start, end):
-   p = a[start]
-   manjsi = 0
-   for i in range(start, end + 1):
-       if a[i] < a[start]:
-           manjsi += 1
+    p = a[start]
 
-    a[manjsi], a[start] = p, a[manjsi]
+    # Poiščemo končni indeks pivota
+    manjsi = 0
+    for i in range(start + 1, end + 1):
+        if a[i] < p:
+            manjsi += 1
 
-    k = manjsi + 1
-   
-   for i in range(manjsi):
-       if a[i] > p:
-           for j in range(k : len(a)):
-                if a[j] < p:
-                    a[i], a[j] = a[j], a[i]
-                    k += 1
-                    break
+    k = start + manjsi
+
+    # Pivot postavimo na njegovo končno mesto
+    a[start], a[k] = a[k], a[start]
+
+    # Elemente manjše od pivota premaknemo na levo
+    i = start
+    j = k + 1
+
+    while i < k and j <= end:
+        if a[i] >= p:
+            if a[j] < p:
+                a[i], a[j] = a[j], a[i]
+                i += 1
+                j += 1
+            else:
+                j += 1
+        else:
+            i += 1
+
+    return k
                 
 ###############################################################################
 # V tabeli želimo poiskati vrednost k-tega elementa po velikosti.
@@ -142,6 +154,19 @@ def pivot(a, start, end):
 # rešite brez da v celoti uredite tabelo [a].
 ###############################################################################
 
+def kth_element(a, k):
+    start = 0
+    end = len(a) - 1
+
+    while start <= end:
+        p = pivot(a, start, end)
+
+        if p == k:
+            return a[p]
+        elif p > k:
+            end = p - 1
+        else:
+            start = p + 1
 
 ###############################################################################
 # Tabelo a želimo urediti z algoritmom hitrega urejanja (quicksort).
@@ -157,3 +182,16 @@ def pivot(a, start, end):
 #     >>> a
 #     [2, 3, 4, 5, 10, 11, 15, 17, 18]
 ###############################################################################
+
+def quicksort_part(a, start, end):
+    if start >= end:
+        return
+
+    p = pivot(a, start, end)
+
+    quicksort_part(a, start, p - 1)
+    quicksort_part(a, p + 1, end)
+
+
+def quicksort(a):
+    quicksort_part(a, 0, len(a) - 1)

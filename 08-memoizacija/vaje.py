@@ -36,7 +36,36 @@ from functools import cache
 # =============================================================================
 
 def pot_pobega(soba, vrsta, stolpec, koraki):
-    
+    if soba[vrsta][stolpec] == 1:
+        return []
+
+    if koraki == 0:
+        return None
+
+    premiki = [
+        (-1, 0, 'gor'),
+        (1, 0, 'dol'),
+        (0, -1, 'levo'),
+        (0, 1, 'desno')
+    ]
+
+    for dv, ds, ukaz in premiki:
+        nova_vrsta = vrsta + dv
+        nov_stolpec = stolpec + ds
+
+        if (0 <= nova_vrsta < len(soba) and
+            0 <= nov_stolpec < len(soba[0]) and
+            soba[nova_vrsta][nov_stolpec] in (0, 1) and
+            moznost_pobega(soba, nova_vrsta, nov_stolpec, koraki - 1)):
+
+            pot = pot_pobega(
+                soba, nova_vrsta, nov_stolpec, koraki - 1
+            )
+
+            if pot is not None:
+                return [ukaz] + pot
+
+    return None
 
 # =============================================================================
 # Najdaljše naraščajoče podzaporedje
